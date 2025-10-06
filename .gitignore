@@ -1,0 +1,64 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+antenv/
+Scripts/
+
+# Environment / secrets
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Testing & tooling caches
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+coverage.xml
+htmlcov/
+.cache/
+
+# Logs & temp files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+uvicorn.*.log
+
+# Editors & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local data & artifacts
+stored_pdfs/
+scorf_transactions.db
+*.sqlite3
+*.db
+
+# Generated or vendor directories (if present)
+node_modules/
+__generated__/
+
+

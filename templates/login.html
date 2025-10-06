@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Compliance Checker - Login</title>
+   
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+    
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            background: #fafbfc;
+            min-height: 100vh;
+            display: flex;
+            padding: 1rem;
+        }
+
+        .page-layout {
+            display: flex;
+            gap: 1.25rem;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+    
+        .login-container {
+            background: #ffffff;
+            padding: 3rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 420px;
+            border: 1px solid #e8eaed;
+        }
+
+        .faq-container {
+            background: #ffffff;
+            border: 1px solid #e8eaed;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+            border-radius: 12px;
+            padding: 1rem 1rem;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faq-header {
+            padding: 0.75rem 1rem 0.5rem 1rem;
+        }
+
+        .faq-header h2 {
+            color: #1a1a1a;
+            font-size: 1.25rem;
+            letter-spacing: -0.01em;
+            font-weight: 600;
+        }
+
+        .faq-scroll {
+            overflow: auto;
+            padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+            height: 100%;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .accordion-item {
+            border: 1px solid #e8eaed;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            color: #1f2937;
+            border: none;
+            padding: 0.875rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .accordion-trigger:hover {
+            background: #f3f4f6;
+        }
+
+        .accordion-icon {
+            transition: transform 0.2s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease;
+            background: #ffffff;
+        }
+
+        .accordion-inner {
+            padding: 0.875rem 1rem 1rem 1rem;
+            color: #374151;
+        }
+    
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+    
+        .login-header h1 {
+            color: #1a1a1a;
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+    
+        .login-header p {
+            color: #6b7280;
+            font-size: 0.938rem;
+            font-weight: 400;
+        }
+    
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+    
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+    
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 0.875rem;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.938rem;
+            transition: all 0.2s ease;
+            background: #ffffff;
+        }
+    
+        .form-group input:focus {
+            outline: none;
+            border-color: #1a1a1a;
+            box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.05);
+        }
+    
+        .login-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: #1a1a1a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.938rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+    
+        .login-btn:hover {
+            background: #2d2d2d;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+    
+        .login-btn:active {
+            transform: translateY(0);
+        }
+    
+        .login-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+    
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 0.875rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #fee2e2;
+            display: none;
+            font-size: 0.875rem;
+        }
+    
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 1rem;
+        }
+    
+        .spinner {
+            border: 2px solid #f3f4f6;
+            border-top: 2px solid #1a1a1a;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+    
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    
+        .demo-credentials {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            font-size: 0.813rem;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+        }
+    
+        .demo-credentials strong {
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .branding{
+            font-size: 0.813rem;
+            color: #6b7280;
+            text-align: center;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            img{
+                width: 30px;
+                height: 30px;               
+                object-fit: contain;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-layout">
+        <div class="login-container">
+        <div class="login-header">
+            <h1>PDF Compliance Checker</h1>
+            <p>Please login to access the system</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">Login</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Logging in...</p>
+        </div>
+
+        <div class="demo-credentials">
+            <strong>Demo Credentials:</strong><br>
+            Username: admin<br>
+            Password: admin123
+        </div>
+
+        <div class="branding">
+            <p>Developed by:</p><img src="https://www.uci-india.com/assets/images/logo/logo.png" alt="" srcset="">
+        </div>
+        </div>
+
+        <aside class="faq-container" aria-label="About this tool">
+            <div class="faq-header">
+                <h2>About & FAQs</h2>
+            </div>
+            <div class="faq-scroll">
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>1. What is this tool about?</span>
+                            <span class="accordion-icon">▾</span>
+                        </button>
+                        <div class="accordion-content" role="region">
+                            <div class="accordion-inner">
+                                <strong>Answer:</strong>
+                                <p>The PDF Compliance Checker is an AI-powered tool that automatically analyzes PDF documents to ensure they meet predefined compliance standards. It reads your document, checks formatting and structural rules, and generates a detailed compliance report.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>2. What criteria does it check?</span>
+                            <span class="accordion-icon">▾</span>
+                        </button>
+                        <div class="accordion-content" role="region">
+                            <div class="accordion-inner">
+                                <strong>Answer:</strong>
+                                <p>The tool evaluates your PDF based on multiple compliance parameters, including:</p>
+                                <ul style="margin-left: 1rem; list-style: disc;">
+                                    <li>Font style (e.g., must be Times New Roman)</li>
+                                    <li>Font size (e.g., 12 px)</li>
+                                    <li>Page margins (e.g., 1 inch on all sides)</li>
+                                    <li>Line spacing, alignment, and layout rules</li>
+                                    <li>Document metadata and structure</li>
+                                </ul>
+                                <p>These rules can be customized depending on your organization’s compliance standards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>3. How does the process work?</span>
+                            <span class="accordion-icon">▾</span>
+                        </button>
+                        <div class="accordion-content" role="region">
+                            <div class="accordion-inner">
+                                <strong>Answer:</strong>
+                                <p>Here’s how the PDF Compliance Checker operates behind the scenes:</p>
+                                <ol style="margin-left: 1rem;">
+                                    <li>A FastAPI endpoint receives the uploaded PDF file.</li>
+                                    <li>The system extracts document data and sends it to a Large Language Model (LLM) with a predefined system prompt.</li>
+                                    <li>The LLM analyzes the content and formatting based on defined compliance criteria.</li>
+                                    <li>The model generates a structured JSON output summarizing compliance results.</li>
+                                    <li>The results are presented to the user in a readable format with pass/fail indicators and suggestions.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>4. Is there a process flow diagram?</span>
+                            <span class="accordion-icon">▾</span>
+                        </button>
+                        <div class="accordion-content" role="region">
+                            <div class="accordion-inner">
+                                <strong>Answer:</strong>
+                                <p><strong>Process Flow:</strong></p>
+                                <pre style="white-space: pre-wrap; background:#f9fafb; padding:0.75rem; border:1px solid #eef2f7; border-radius:8px;">User Uploads PDF 
+        ↓  
+FastAPI Endpoint Receives File  
+        ↓  
+Data Extracted & Sent to LLM  
+        ↓  
+LLM Performs Compliance Checks  
+        ↓  
+JSON Report Generated  
+        ↓  
+Compliance Summary Returned to User</pre>
+                                <p><img src="/static/image.png" alt="PDF Compliance Checker Flow Diagram" style="max-width:100%; height:auto;"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>5. Can the compliance rules be customized?</span>
+                            <span class="accordion-icon">▾</span>
+                        </button>
+                        <div class="accordion-content" role="region">
+                            <div class="accordion-inner">
+                                <strong>Answer:</strong>
+                                <p>Yes. You can define or update the compliance rules in the backend configuration. The LLM prompt and evaluation logic can be tailored to match different regulatory or document standards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>6. What type of PDFs are supported?</span>
+                            <span class="accordion-icon">▾</span>
+                        </button>
+                        <div class="accordion-content" role="region">
+                            <div class="accordion-inner">
+                                <strong>Answer:</strong>
+                                <p>Currently, the tool supports text-based PDFs. Image-based (scanned) PDFs can also be analyzed if OCR (Optical Character Recognition) is enabled in the processing pipeline.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-trigger" type="button" aria-expanded="false">
+                            <span>7. How accurate are the results?</span>
+                            <span class="accordion-icon">▾</span>
+                        </button>
+                        <div class="accordion-content" role="region">
+                            <div class="accordion-inner">
+                                <strong>Answer:</strong>
+                                <p>The tool combines deterministic rule-based checks with AI-powered analysis. This hybrid approach ensures high accuracy and flexibility, especially for complex formatting or semantic checks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Accordion toggle behavior
+        document.addEventListener('click', function(e) {
+            const trigger = e.target.closest('.accordion-trigger');
+            if (!trigger) return;
+            const item = trigger.parentElement;
+            const content = item.querySelector('.accordion-content');
+            const isOpen = item.classList.contains('open');
+
+            // Close others
+            document.querySelectorAll('.accordion-item.open').forEach(function(openItem) {
+                if (openItem !== item) {
+                    openItem.classList.remove('open');
+                    const openContent = openItem.querySelector('.accordion-content');
+                    openContent.style.maxHeight = null;
+                    const btn = openItem.querySelector('.accordion-trigger');
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Toggle current
+            if (isOpen) {
+                item.classList.remove('open');
+                content.style.maxHeight = null;
+                trigger.setAttribute('aria-expanded', 'false');
+            } else {
+                item.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + 'px';
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const loading = document.getElementById('loading');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // Hide error message
+            errorMessage.style.display = 'none';
+            
+            // Show loading
+            loading.style.display = 'block';
+            loginBtn.disabled = true;
+            
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Store session token
+                    localStorage.setItem('session_token', data.session_token);
+                    // Redirect to main page with a small delay
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 100);
+                } else {
+                    errorMessage.textContent = data.detail || 'Login failed';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.textContent = 'Network error. Please try again.';
+                errorMessage.style.display = 'block';
+            } finally {
+                loading.style.display = 'none';
+                loginBtn.disabled = false;
+            }
+        });
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('session_token')) {
+                window.location.href = '/';
+            }
+        });
+    </script>
+</body>
+</html>

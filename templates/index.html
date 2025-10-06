@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> PDF Compliance Checker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --border-color: #e5e7eb;
+            --border-hover: #d1d5db;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+            padding: 48px;
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-hover));
+        }
+        
+        .header {
+            margin-bottom: 48px;
+            position: relative;
+        }
+        
+        .header-actions {
+            position: absolute;
+            top: -55px;
+            right: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+        
+        .header h1 {
+            color: var(--text-primary);
+            font-size: 2.25rem;
+            margin: 22px 0px;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            font-weight: 400;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--error-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            height: 40px;
+            transition: all 0.2s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .admin-btn{
+            position: absolute;
+            top: 0;
+            right: 80px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 64px 32px;
+            margin: 32px 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            background: var(--bg-tertiary);
+            backdrop-filter: blur(10px);
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.02);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.05);
+            transform: scale(1.01);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .upload-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .upload-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--primary-color);
+        }
+        
+        .upload-area:hover .upload-icon {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .upload-text {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .upload-subtext {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+        
+        #fileInput {
+            display: none;
+        }
+        
+        .upload-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .upload-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .upload-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .upload-btn:hover::before {
+            left: 100%;
+        }
+        
+        .upload-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            background: var(--text-light);
+        }
+        
+        .loading {
+            display: none;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .spinner {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+        
+        .spinner::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--bg-tertiary);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+            animation: pulse 2s ease-in-out infinite;
+            margin-bottom: 8px;
+        }
+        
+        .loading-timer {
+            color: var(--text-light);
+            font-size: 0.975rem;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.05em;
+        }
+        
+        .loading-info {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            font-weight: 400;
+            margin-top: 8px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .results {
+            display: none;
+            margin-top: 40px;
+            text-align: left;
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .results h2 {
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+        
+        .compliance-item {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .compliance-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .compliance-item.compliant {
+            border-color: rgba(16, 185, 129, 0.15);
+            background: rgba(16, 185, 129, 0.01);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.05);
+        }
+        
+        .compliance-item.compliant::before {
+            background: var(--success-color);
+            box-shadow: 0 0 4px rgba(16, 185, 129, 0.3);
+        }
+        
+        .compliance-item.non-compliant {
+            border-color: rgba(239, 68, 68, 0.15);
+            background: rgba(239, 68, 68, 0.01);
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.05);
+        }
+        
+        .compliance-item.non-compliant::before {
+            background: var(--error-color);
+            box-shadow: 0 0 4px rgba(239, 68, 68, 0.3);
+        }
+        
+        .compliance-item.not-applicable {
+            border-color: rgba(245, 158, 11, 0.15);
+            background: rgba(245, 158, 11, 0.01);
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.05);
+        }
+        
+        .compliance-item.not-applicable::before {
+            background: var(--warning-color);
+            box-shadow: 0 0 4px rgba(245, 158, 11, 0.3);
+        }
+        
+        .compliance-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 1.125rem;
+            letter-spacing: -0.025em;
+        }
+        
+        .item-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+        
+        .item-status.compliant {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .item-status.non-compliant {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .item-status.not-applicable {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        .item-details {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.875rem;
+        }
+        
+        .item-details strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .overall-status {
+            padding: 32px;
+            border-radius: 16px;
+            margin: 24px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .overall-status.compliant {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.08);
+        }
+        
+        .overall-status.compliant::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--success-color);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+        
+        .overall-status.non-compliant {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(239, 68, 68, 0.02) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.08);
+        }
+        
+        .overall-status.non-compliant::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--error-color);
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+        }
+        
+        .overall-status h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+        
+        .overall-status.compliant h3 {
+            color: var(--success-color);
+        }
+        
+        .overall-status.non-compliant h3 {
+            color: var(--error-color);
+        }
+        
+        .overall-status p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .confidence-score {
+            background: var(--bg-tertiary);
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+        .confidence-score:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .confidence-score h4 {
+            color: var(--text-primary);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .confidence-score p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 24px 0;
+            display: none;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            animation: fadeInUp 0.3s ease;
+        }
+        
+        .file-info {
+            background: rgba(37, 99, 235, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 24px 0;
+            display: none;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            animation: fadeInUp 0.3s ease;
+        }
+        
+        .file-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .file-info div {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin: 4px 0;
+        }
+
+        .reset-btn {
+            background: var(--text-light);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reset-btn:hover {
+            background: var(--text-secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feedback-section {
+            margin-top: 32px;
+            padding: 24px;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: none;
+            animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feedback-section h3 {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .feedback-rating {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .rating-btn {
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+
+        .rating-btn:hover {
+    
+            transform: scale(1.1);
+            background-color: #10b981;
+        }
+
+        .rating-btn.selected {
+            border-color: var(--success-color);
+            background: var(--success-color);
+            color: white;
+        }
+
+        .rating-btn.disliked {
+            border-color: var(--error-color);
+            background: var(--error-color);
+            color: white;
+        }
+
+        .rating-labels {
+            display: flex;
+            justify-content: space-between;
+            max-width: 150px;
+            margin: 10px auto;
+            margin-bottom: 25px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .feedback-comment {
+            margin-bottom: 20px;
+        }
+
+        .feedback-comment label {
+            display: block;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 0.875rem;
+        }
+
+        .feedback-comment textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.875rem;
+            resize: vertical;
+            min-height: 80px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-comment textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .feedback-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .submit-feedback-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .submit-feedback-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .submit-feedback-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-actions">
+                <a href="/admin" class="btn btn-secondary admin-btn" style="margin-right: 1rem;">📊 Admin Dashboard</a>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <h1>📄 Compliance Checker</h1>
+            <p>Upload your PDF proposal to check compliance with Technical Proposal requirements</p>
+        </div>
+        
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                </svg>
+            </div>
+            <div class="upload-text">Drag & drop your PDF here</div>
+            <div class="upload-subtext">or click to browse files</div>
+            <input type="file" id="fileInput" accept=".pdf" />
+            <button class="upload-btn" id="uploadBtn" onclick="document.getElementById('fileInput').click()">
+                Choose PDF File
+            </button>
+        </div>
+        
+        <div class="file-info" id="fileInfo">
+            <h4>Selected File:</h4>
+            <div id="fileName"></div>
+            <div id="fileSize"></div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <div class="loading-text">Analyzing PDF compliance...</div>
+            <div class="loading-timer" id="loadingTimer">00.000s</div>
+            <div class="loading-info">Average processing time: 45 seconds</div>
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <div class="results" id="results">
+            <h2>Compliance Report</h2>
+            <div id="overallStatus"></div>
+            <div id="complianceItems"></div>
+            <div id="confidenceScore"></div>
+            <button class="reset-btn" onclick="resetForm()">Upload Another File</button>
+        </div>
+
+        <div class="feedback-section" id="feedbackSection">
+            <h3>How was the analysis?</h3>
+            <div class="feedback-rating">
+                <button class="rating-btn" onclick="selectRating('thumbs_down')" id="thumbsDown">👎</button>
+                <button class="rating-btn" onclick="selectRating('neutral')" id="neutral">😐</button>
+                <button class="rating-btn" onclick="selectRating('thumbs_up')" id="thumbsUp">👍</button>
+            </div>
+            <div class="rating-labels">
+                <span>Poor</span>
+                <span>Neutral</span>
+                <span>Good</span>
+            </div>
+            
+            <div class="feedback-comment">
+                <label for="feedbackComment">Additional Comments (Optional)</label>
+                <textarea id="feedbackComment" placeholder="Share any specific feedback about the analysis..."></textarea>
+            </div>
+            
+            <div class="feedback-buttons">
+                <button class="submit-feedback-btn" id="submitFeedbackBtn" onclick="submitFeedback()">
+                    Submit Feedback
+                </button>
+            </div>
+            
+            <div class="feedback-success" id="feedbackSuccess">
+                ✅ Thank you for your feedback! It helps us improve the AI analysis.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication functions
+        function checkAuth() {
+            const token = localStorage.getItem('session_token');
+            if (!token) {
+                window.location.href = '/login';
+                return false;
+            }
+            return true;
+        }
+
+        async function logout() {
+            try {
+                const token = localStorage.getItem('session_token');
+                if (token) {
+                    await fetch('/logout', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Logout error:', error);
+            } finally {
+                localStorage.removeItem('session_token');
+                window.location.href = '/login';
+            }
+        }
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('session_token');
+            if (!token) {
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 100);
+            }
+        });
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const error = document.getElementById('error');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const overallStatus = document.getElementById('overallStatus');
+        const complianceItems = document.getElementById('complianceItems');
+        const confidenceScore = document.getElementById('confidenceScore');
+        const loadingTimer = document.getElementById('loadingTimer');
+        const loadingText = document.querySelector('.loading-text');
+        const feedbackSection = document.getElementById('feedbackSection');
+        const feedbackComment = document.getElementById('feedbackComment');
+        const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
+        const feedbackSuccess = document.getElementById('feedbackSuccess');
+
+        let startTime = null;
+        let timerInterval = null;
+        let loadingTextInterval = null;
+        let currentAnalysisData = null;
+        let loadingMessageIndex = 0;
+        
+        // Dynamic loading messages array
+        const loadingMessages = [
+            "Analyzing PDF compliance...",
+            "Extracting document content...",
+            "AI model is processing...",
+            "Checking regulatory requirements...",
+            "Validating document structure...",
+            "Cross-referencing compliance rules...",
+            "Generating detailed analysis...",
+            "Applying final touches...",
+            "Preparing comprehensive report...",
+            "Almost done...",
+            "Finalizing results..."
+        ];
+        let selectedRating = null;
+
+        function startTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                const seconds = (elapsed / 1000).toFixed(3);
+                loadingTimer.textContent = `${seconds.padStart(6, '0')}s`;
+            }, 1); // Update every millisecond for smooth animation
+        }
+        
+        function startDynamicLoadingText() {
+            loadingMessageIndex = 0;
+            loadingText.textContent = loadingMessages[0];
+            
+            loadingTextInterval = setInterval(() => {
+                loadingMessageIndex++;
+                if (loadingMessageIndex < loadingMessages.length) {
+                    loadingText.textContent = loadingMessages[loadingMessageIndex];
+                } else {
+                    // Stop at the last message "Finalizing results..."
+                    clearInterval(loadingTextInterval);
+                    loadingTextInterval = null;
+                }
+            }, 2000); // Change message every 2 seconds
+        }
+        
+        function stopDynamicLoadingText() {
+            if (loadingTextInterval) {
+                clearInterval(loadingTextInterval);
+                loadingTextInterval = null;
+            }
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            if (startTime) {
+                const elapsed = Date.now() - startTime;
+                const seconds = (elapsed / 1000).toFixed(3);
+                loadingTimer.textContent = `Completed in ${seconds}s`;
+            }
+        }
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (file.type !== 'application/pdf') {
+                showError('Please select a valid PDF file.');
+                return;
+            }
+
+            fileName.textContent = file.name;
+            fileSize.textContent = `Size: ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+            fileInfo.style.display = 'block';
+            
+            uploadBtn.textContent = 'Analyze PDF';
+            uploadBtn.onclick = () => uploadAndAnalyze(file);
+        }
+
+        async function uploadAndAnalyze(file) {
+            hideError();
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Analyzing...';
+            
+            // Reset timer display and start dynamic loading text
+            loadingTimer.textContent = '00.000s';
+            startTimer();
+            startDynamicLoadingText();
+
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('record_id', 'web_upload');
+                formData.append('document_id', 'web_document');
+
+                const token = localStorage.getItem('session_token');
+                const response = await fetch('/upload-and-check', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    displayResults(data);
+                    
+                    // Update transaction with processing time and filename
+                    if (data.transaction_id) {
+                        try {
+                            const token = localStorage.getItem('session_token');
+                            const processingTime = (Date.now() - startTime) / 1000;
+                            
+                            await fetch(`/api/admin/transactions/${data.transaction_id}/update`, {
+                                method: 'PUT',
+                                headers: {
+                                    'Authorization': `Bearer ${token}`,
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    processing_time: processingTime,
+                                    filename: file.name
+                                })
+                            });
+                        } catch (error) {
+                            console.error('Failed to update transaction:', error);
+                        }
+                    }
+                } else {
+                    if (response.status === 401) {
+                        // Authentication failed, redirect to login
+                        localStorage.removeItem('session_token');
+                        window.location.href = '/login';
+                    } else {
+                        showError(data.detail || 'An error occurred during analysis.');
+                    }
+                }
+            } catch (err) {
+                showError('Failed to connect to the server. Please try again.');
+            } finally {
+                stopTimer();
+                stopDynamicLoadingText();
+                loading.style.display = 'none';
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = 'Choose PDF File';
+            }
+        }
+
+        function displayResults(data) {
+            const report = data.compliance_report;
+            
+            // Store analysis data for feedback
+            currentAnalysisData = {
+                fileName: fileName.textContent,
+                fileSize: fileSize.textContent,
+                processingTime: loadingTimer.textContent,
+                analysisResult: data
+            };
+            
+            // Overall status with light effects
+            const overallClass = report.overall_compliance.status.toLowerCase().replace(' ', '-');
+            const isCompliant = report.overall_compliance.status === 'Compliant';
+            const statusClass = isCompliant ? 'compliant' : 'non-compliant';
+            
+            overallStatus.innerHTML = `
+                <div class="overall-status ${statusClass}">
+                    <h3>Overall Status: ${report.overall_compliance.status}</h3>
+                    <p>${report.overall_compliance.details}</p>
+                </div>
+            `;
+
+            // Individual compliance items
+            const items = [
+                { key: 'font_style_and_size', title: 'Font Style & Size' },
+                { key: 'margins', title: 'Margins' },
+                { key: 'footer', title: 'Footer' },
+                { key: 'technical_proposal_length', title: 'Technical Proposal Length' },
+                { key: 'qualifications_length', title: 'Qualifications Length' },
+                { key: 'budget_length', title: 'Budget Length' },
+                { key: 'content_structure', title: 'Content Structure' }
+            ];
+
+            complianceItems.innerHTML = items.map(item => {
+                const compliance = report[item.key];
+                const statusClass = compliance.status.toLowerCase().replace(' ', '-');
+                return `
+                    <div class="compliance-item ${statusClass}">
+                        <div class="item-header">
+                            <div class="item-title">${item.title}</div>
+                            <div class="item-status ${statusClass}">${compliance.status}</div>
+                        </div>
+                        <div class="item-details">
+                            <strong>Rule:</strong> ${compliance.rule}<br>
+                            <strong>Details:</strong> ${compliance.details}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Confidence score
+            confidenceScore.innerHTML = `
+                <div class="confidence-score">
+                    <h4>Confidence Score: ${report.confidence_score.score}%</h4>
+                    <p>${report.confidence_score.explanation}</p>
+                </div>
+            `;
+
+            results.style.display = 'block';
+            feedbackSection.style.display = 'block';
+        }
+
+        function showError(message) {
+            error.textContent = message;
+            error.style.display = 'block';
+        }
+
+        function hideError() {
+            error.style.display = 'none';
+        }
+
+        function selectRating(rating) {
+            selectedRating = rating;
+            
+            // Remove all selected classes
+            document.querySelectorAll('.rating-btn').forEach(btn => {
+                btn.classList.remove('selected', 'disliked');
+            });
+            
+            // Add appropriate class
+            const button = document.getElementById(rating);
+            if (rating === 'thumbs_down') {
+                button.classList.add('disliked');
+            } else if (rating === 'thumbs_up') {
+                button.classList.add('selected');
+            } else {
+                button.classList.add('selected');
+            }
+            
+            // Enable submit button
+            submitFeedbackBtn.disabled = false;
+        }
+
+        async function submitFeedback() {
+            if (!selectedRating) {
+                alert('Please select a rating before submitting feedback.');
+                return;
+            }
+
+            const feedbackData = {
+                timestamp: new Date().toISOString(),
+                pdf_name: currentAnalysisData?.fileName || 'Unknown',
+                pdf_size: currentAnalysisData?.fileSize || 'Unknown',
+                processing_time: currentAnalysisData?.processingTime || 'Unknown',
+                ai_result: currentAnalysisData?.analysisResult || null,
+                user_rating: selectedRating,
+                user_comment: feedbackComment.value.trim(),
+                session_id: generateSessionId()
+            };
+
+            try {
+                submitFeedbackBtn.disabled = true;
+                submitFeedbackBtn.textContent = 'Submitting...';
+
+                const token = localStorage.getItem('session_token');
+                const response = await fetch('/submit-feedback', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(feedbackData)
+                });
+
+                if (response.ok) {
+                    feedbackSuccess.style.display = 'block';
+                    setTimeout(() => {
+                        feedbackSuccess.style.display = 'none';
+                    }, 3000);
+                } else {
+                    if (response.status === 401) {
+                        // Authentication failed, redirect to login
+                        localStorage.removeItem('session_token');
+                        window.location.href = '/login';
+                    } else {
+                        alert('Failed to submit feedback. Please try again.');
+                    }
+                }
+            } catch (error) {
+                alert('Failed to submit feedback. Please try again.');
+            } finally {
+                submitFeedbackBtn.disabled = false;
+                submitFeedbackBtn.textContent = 'Submit Feedback';
+            }
+        }
+
+        function generateSessionId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        function resetForm() {
+            fileInput.value = '';
+            fileInfo.style.display = 'none';
+            results.style.display = 'none';
+            feedbackSection.style.display = 'none';
+            hideError();
+            uploadBtn.textContent = 'Choose PDF File';
+            uploadBtn.onclick = () => document.getElementById('fileInput').click();
+            
+            // Reset timer and loading text
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            stopDynamicLoadingText();
+            loadingTimer.textContent = '00.000s';
+            loadingText.textContent = 'Analyzing PDF compliance...';
+            
+            // Reset feedback
+            selectedRating = null;
+            feedbackComment.value = '';
+            document.querySelectorAll('.rating-btn').forEach(btn => {
+                btn.classList.remove('selected', 'disliked');
+            });
+            submitFeedbackBtn.disabled = true;
+            currentAnalysisData = null;
+        }
+    </script>
+</body>
+</html>

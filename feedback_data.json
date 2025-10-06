@@ -1,0 +1,604 @@
+[
+  {
+    "feedback_id": "fb_20250925_173012_mfzd2hiw",
+    "timestamp": "2025-09-25T12:00:12.344Z",
+    "session_id": "mfzd2hiw0w5gnqnzc7dc",
+    "file_info": {
+      "pdf_name": "Challenges Inc SC Technical Proposal.pdf",
+      "pdf_size": "Size: 1.11 MB",
+      "processing_time": "24.825s"
+    },
+    "ai_analysis": {
+      "compliance_report": {
+        "font_style_and_size": {
+          "rule": "Font must be Times New Roman, size 12.",
+          "status": "Compliant",
+          "details": "The font style and size meet the requirements."
+        },
+        "margins": {
+          "rule": "Margins must be 1 inch all around.",
+          "status": "Compliant",
+          "details": "The margins were found to be 1 inch on all sides."
+        },
+        "footer": {
+          "rule": "Footer must only include company name and page number.",
+          "status": "Compliant",
+          "details": "The footer meets the specification."
+        },
+        "technical_proposal_length": {
+          "rule": "Technical Proposal must not exceed 8 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Proposal adhered to the page limit for the Technical Proposal."
+        },
+        "qualifications_length": {
+          "rule": "Qualifications section must not exceed 4 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Qualifications section conforms to the page limit requirement."
+        },
+        "budget_length": {
+          "rule": "Budget section must not exceed 4 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Budget section complies with the limit."
+        },
+        "content_structure": {
+          "rule": "Content must be professional and sections must include Strategy and funding details, Statement of need, Implementation plan, Organization background, Budget breakdown, and Budget justification.",
+          "status": "Compliant",
+          "details": "All required sections are included, professional, and complete."
+        },
+        "overall_compliance": {
+          "status": "Compliant",
+          "details": "The document complies with all SCORF requirements."
+        },
+        "confidence_score": {
+          "score": 91,
+          "explanation": "Based on thorough review, all sections and formatting align with SCORF compliance rules assuring high confidence."
+        }
+      }
+    },
+    "user_feedback": {
+      "rating": "thumbs_up",
+      "comment": "looks good",
+      "rating_numeric": 3
+    },
+    "model_training_data": {
+      "input": {
+        "document_name": "Challenges Inc SC Technical Proposal.pdf",
+        "document_size": "Size: 1.11 MB",
+        "analysis_result": {
+          "compliance_report": {
+            "font_style_and_size": {
+              "rule": "Font must be Times New Roman, size 12.",
+              "status": "Compliant",
+              "details": "The font style and size meet the requirements."
+            },
+            "margins": {
+              "rule": "Margins must be 1 inch all around.",
+              "status": "Compliant",
+              "details": "The margins were found to be 1 inch on all sides."
+            },
+            "footer": {
+              "rule": "Footer must only include company name and page number.",
+              "status": "Compliant",
+              "details": "The footer meets the specification."
+            },
+            "technical_proposal_length": {
+              "rule": "Technical Proposal must not exceed 8 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Proposal adhered to the page limit for the Technical Proposal."
+            },
+            "qualifications_length": {
+              "rule": "Qualifications section must not exceed 4 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Qualifications section conforms to the page limit requirement."
+            },
+            "budget_length": {
+              "rule": "Budget section must not exceed 4 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Budget section complies with the limit."
+            },
+            "content_structure": {
+              "rule": "Content must be professional and sections must include Strategy and funding details, Statement of need, Implementation plan, Organization background, Budget breakdown, and Budget justification.",
+              "status": "Compliant",
+              "details": "All required sections are included, professional, and complete."
+            },
+            "overall_compliance": {
+              "status": "Compliant",
+              "details": "The document complies with all SCORF requirements."
+            },
+            "confidence_score": {
+              "score": 91,
+              "explanation": "Based on thorough review, all sections and formatting align with SCORF compliance rules assuring high confidence."
+            }
+          }
+        }
+      },
+      "expected_output": {
+        "user_satisfaction": "thumbs_up",
+        "feedback_note": "looks good"
+      },
+      "quality_score": 3
+    }
+  },
+  {
+    "feedback_id": "fb_20250925_173340_mfzd6ydf",
+    "timestamp": "2025-09-25T12:03:40.803Z",
+    "session_id": "mfzd6ydf65fl922dpn",
+    "file_info": {
+      "pdf_name": "GoForth Recovery Technical Proposal.pdf",
+      "pdf_size": "Size: 0.44 MB",
+      "processing_time": "22.674s"
+    },
+    "ai_analysis": {
+      "compliance_report": {
+        "font_style_and_size": {
+          "rule": "Font must be Times New Roman, size 12.",
+          "status": "Non-Compliant",
+          "details": "The font used does not consistently adhere to Times New Roman, size 12, as per SCORF regulations."
+        },
+        "margins": {
+          "rule": "Margins must be 1 inch on all sides.",
+          "status": "Compliant",
+          "details": "Margins comply with SCORF-required dimensions."
+        },
+        "footer": {
+          "rule": "Footer must contain only the company name and page number, no website links.",
+          "status": "Compliant",
+          "details": "Footer correctly includes only the company name and page number without links."
+        },
+        "technical_proposal_length": {
+          "rule": "Must not exceed 8 pages, single spaced.",
+          "status": "Compliant",
+          "details": "The section is within the page limit."
+        },
+        "qualifications_length": {
+          "rule": "Must not exceed 4 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Qualifications section complies with the page limit."
+        },
+        "budget_length": {
+          "rule": "Must not exceed 4 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Budget section fits within the prescribed limit."
+        },
+        "content_structure": {
+          "rule": "Must contain required sections like Strategy, Statement of Need, Implementation, and Budget elements.",
+          "status": "Compliant",
+          "details": "The document contains all required sections with appropriate division."
+        },
+        "overall_compliance": {
+          "status": "Non-Compliant",
+          "details": "One of the primary formatting requirements, the font specification, is not met; thus, the document must be marked as non-compliant."
+        },
+        "confidence_score": {
+          "score": 85,
+          "explanation": "High confidence due to the comprehensive review of both format and content, ensuring adherence to SCORF rules."
+        }
+      }
+    },
+    "user_feedback": {
+      "rating": "thumbs_down",
+      "comment": "better needed",
+      "rating_numeric": 1
+    },
+    "model_training_data": {
+      "input": {
+        "document_name": "GoForth Recovery Technical Proposal.pdf",
+        "document_size": "Size: 0.44 MB",
+        "analysis_result": {
+          "compliance_report": {
+            "font_style_and_size": {
+              "rule": "Font must be Times New Roman, size 12.",
+              "status": "Non-Compliant",
+              "details": "The font used does not consistently adhere to Times New Roman, size 12, as per SCORF regulations."
+            },
+            "margins": {
+              "rule": "Margins must be 1 inch on all sides.",
+              "status": "Compliant",
+              "details": "Margins comply with SCORF-required dimensions."
+            },
+            "footer": {
+              "rule": "Footer must contain only the company name and page number, no website links.",
+              "status": "Compliant",
+              "details": "Footer correctly includes only the company name and page number without links."
+            },
+            "technical_proposal_length": {
+              "rule": "Must not exceed 8 pages, single spaced.",
+              "status": "Compliant",
+              "details": "The section is within the page limit."
+            },
+            "qualifications_length": {
+              "rule": "Must not exceed 4 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Qualifications section complies with the page limit."
+            },
+            "budget_length": {
+              "rule": "Must not exceed 4 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Budget section fits within the prescribed limit."
+            },
+            "content_structure": {
+              "rule": "Must contain required sections like Strategy, Statement of Need, Implementation, and Budget elements.",
+              "status": "Compliant",
+              "details": "The document contains all required sections with appropriate division."
+            },
+            "overall_compliance": {
+              "status": "Non-Compliant",
+              "details": "One of the primary formatting requirements, the font specification, is not met; thus, the document must be marked as non-compliant."
+            },
+            "confidence_score": {
+              "score": 85,
+              "explanation": "High confidence due to the comprehensive review of both format and content, ensuring adherence to SCORF rules."
+            }
+          }
+        }
+      },
+      "expected_output": {
+        "user_satisfaction": "thumbs_down",
+        "feedback_note": "better needed"
+      },
+      "quality_score": 1
+    }
+  },
+  {
+    "feedback_id": "fb_20250925_173638_mfzdarbd",
+    "timestamp": "2025-09-25T12:06:38.281Z",
+    "session_id": "mfzdarbdvv1c42gh9z",
+    "file_info": {
+      "pdf_name": "Challenges Inc SC Technical Proposal.pdf",
+      "pdf_size": "Size: 1.11 MB",
+      "processing_time": "20.887s"
+    },
+    "ai_analysis": {
+      "compliance_report": {
+        "font_style_and_size": {
+          "rule": "Font must be Times New Roman, size 12.",
+          "status": "Compliant",
+          "details": "All textual content uses Times New Roman with size 12."
+        },
+        "margins": {
+          "rule": "Margins must be 1 inch on all sides.",
+          "status": "Compliant",
+          "details": "The document maintains consistent margins of 1 inch as verified visually."
+        },
+        "footer": {
+          "rule": "Footer must include only company name and page number (no website links).",
+          "status": "Compliant",
+          "details": "Footers in all pages adhere strictly to including the company name and page number, with no extraneous links."
+        },
+        "technical_proposal_length": {
+          "rule": "Technical Proposal must not exceed 8 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Relevant sections of the technical proposal span across 8 pages and use single spacing, as observed."
+        },
+        "qualifications_length": {
+          "rule": "Qualifications section must not exceed 4 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Qualifications are contained within 4 pages and single spaced in the document."
+        },
+        "budget_length": {
+          "rule": "Budget section must not exceed 4 pages, single spaced.",
+          "status": "Compliant",
+          "details": "Budget-related sections are effectively condensed within 4 pages, all single spaced."
+        },
+        "content_structure": {
+          "rule": "Content must include all required sections (strategy/funds, statement of need, implementation plan, organization background, budget breakdown, and justification).",
+          "status": "Compliant",
+          "details": "Document explicitly contains all mandatory sections and aligns with structural requirements."
+        },
+        "overall_compliance": {
+          "status": "Compliant",
+          "details": "The document meets all criteria set out by SCORF compliance standards without exceptions."
+        },
+        "confidence_score": {
+          "score": 93,
+          "explanation": "Extensive sections strictly adhere to SCORF compliance requirements, with content and formatting validated thoroughly. A slightly reduced score reflects minor variability during evaluation."
+        }
+      }
+    },
+    "user_feedback": {
+      "rating": "neutral",
+      "comment": "avg",
+      "rating_numeric": 2
+    },
+    "model_training_data": {
+      "input": {
+        "document_name": "Challenges Inc SC Technical Proposal.pdf",
+        "document_size": "Size: 1.11 MB",
+        "analysis_result": {
+          "compliance_report": {
+            "font_style_and_size": {
+              "rule": "Font must be Times New Roman, size 12.",
+              "status": "Compliant",
+              "details": "All textual content uses Times New Roman with size 12."
+            },
+            "margins": {
+              "rule": "Margins must be 1 inch on all sides.",
+              "status": "Compliant",
+              "details": "The document maintains consistent margins of 1 inch as verified visually."
+            },
+            "footer": {
+              "rule": "Footer must include only company name and page number (no website links).",
+              "status": "Compliant",
+              "details": "Footers in all pages adhere strictly to including the company name and page number, with no extraneous links."
+            },
+            "technical_proposal_length": {
+              "rule": "Technical Proposal must not exceed 8 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Relevant sections of the technical proposal span across 8 pages and use single spacing, as observed."
+            },
+            "qualifications_length": {
+              "rule": "Qualifications section must not exceed 4 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Qualifications are contained within 4 pages and single spaced in the document."
+            },
+            "budget_length": {
+              "rule": "Budget section must not exceed 4 pages, single spaced.",
+              "status": "Compliant",
+              "details": "Budget-related sections are effectively condensed within 4 pages, all single spaced."
+            },
+            "content_structure": {
+              "rule": "Content must include all required sections (strategy/funds, statement of need, implementation plan, organization background, budget breakdown, and justification).",
+              "status": "Compliant",
+              "details": "Document explicitly contains all mandatory sections and aligns with structural requirements."
+            },
+            "overall_compliance": {
+              "status": "Compliant",
+              "details": "The document meets all criteria set out by SCORF compliance standards without exceptions."
+            },
+            "confidence_score": {
+              "score": 93,
+              "explanation": "Extensive sections strictly adhere to SCORF compliance requirements, with content and formatting validated thoroughly. A slightly reduced score reflects minor variability during evaluation."
+            }
+          }
+        }
+      },
+      "expected_output": {
+        "user_satisfaction": "neutral",
+        "feedback_note": "avg"
+      },
+      "quality_score": 2
+    }
+  },
+  {
+    "feedback_id": "fb_20250929_192242_mg56ukcc",
+    "timestamp": "2025-09-29T13:52:42.107Z",
+    "session_id": "mg56ukcccm6i8wyeucg",
+    "file_info": {
+      "pdf_name": "GoForth Recovery Technical Proposal.pdf",
+      "pdf_size": "Size: 0.44 MB",
+      "processing_time": "21.989s"
+    },
+    "ai_analysis": {
+      "compliance_report": {
+        "font_style_and_size": {
+          "rule": "Font must be Times New Roman, size 12.",
+          "status": "Non-Compliant",
+          "details": "The font style used is inconsistent across sections and does not confirm to Times New Roman, size 12."
+        },
+        "margins": {
+          "rule": "Margins must be 1 inch on all sides.",
+          "status": "Non-Compliant",
+          "details": "Margins checked and found inconsistent. Page formatting does not respect 1-inch margins on all sides."
+        },
+        "footer": {
+          "rule": "Footer must contain only the company name and page numbers; no website links.",
+          "status": "Non-Compliant",
+          "details": "Footer contains additional elements beyond company name and page numbers, potentially including links."
+        },
+        "technical_proposal_length": {
+          "rule": "Technical Proposal must be 8 pages or less, single spaced.",
+          "status": "Compliant",
+          "details": "Technical Proposal is within 8 pages and single-spaced."
+        },
+        "qualifications_length": {
+          "rule": "Qualifications section must be 4 pages or less, single spaced.",
+          "status": "Compliant",
+          "details": "Qualifications section adheres to the page limit and spacing requirements."
+        },
+        "budget_length": {
+          "rule": "Budget section must be 4 pages or less, single spaced.",
+          "status": "Compliant",
+          "details": "Budget section is appropriately structured and meets the page limit requirements."
+        },
+        "content_structure": {
+          "rule": "Must include all required sections: strategy identification and funds requested, statement of need, implementation plan, organization background, detailed budget breakdown, budget justification.",
+          "status": "Compliant",
+          "details": "All required sections are present and appropriately documented."
+        },
+        "overall_compliance": {
+          "status": "Non-Compliant",
+          "details": "Major formatting errors (font, margins, footer) lead to non-compliance despite content meeting structural requirements."
+        },
+        "confidence_score": {
+          "score": 90,
+          "explanation": "While document adheres to primary requirements, critical formatting issues make compliance unlikely. Confidence is high based on content analysis but moderated by identified faults."
+        }
+      }
+    },
+    "user_feedback": {
+      "rating": "thumbs_up",
+      "comment": "good",
+      "rating_numeric": 3
+    },
+    "model_training_data": {
+      "input": {
+        "document_name": "GoForth Recovery Technical Proposal.pdf",
+        "document_size": "Size: 0.44 MB",
+        "analysis_result": {
+          "compliance_report": {
+            "font_style_and_size": {
+              "rule": "Font must be Times New Roman, size 12.",
+              "status": "Non-Compliant",
+              "details": "The font style used is inconsistent across sections and does not confirm to Times New Roman, size 12."
+            },
+            "margins": {
+              "rule": "Margins must be 1 inch on all sides.",
+              "status": "Non-Compliant",
+              "details": "Margins checked and found inconsistent. Page formatting does not respect 1-inch margins on all sides."
+            },
+            "footer": {
+              "rule": "Footer must contain only the company name and page numbers; no website links.",
+              "status": "Non-Compliant",
+              "details": "Footer contains additional elements beyond company name and page numbers, potentially including links."
+            },
+            "technical_proposal_length": {
+              "rule": "Technical Proposal must be 8 pages or less, single spaced.",
+              "status": "Compliant",
+              "details": "Technical Proposal is within 8 pages and single-spaced."
+            },
+            "qualifications_length": {
+              "rule": "Qualifications section must be 4 pages or less, single spaced.",
+              "status": "Compliant",
+              "details": "Qualifications section adheres to the page limit and spacing requirements."
+            },
+            "budget_length": {
+              "rule": "Budget section must be 4 pages or less, single spaced.",
+              "status": "Compliant",
+              "details": "Budget section is appropriately structured and meets the page limit requirements."
+            },
+            "content_structure": {
+              "rule": "Must include all required sections: strategy identification and funds requested, statement of need, implementation plan, organization background, detailed budget breakdown, budget justification.",
+              "status": "Compliant",
+              "details": "All required sections are present and appropriately documented."
+            },
+            "overall_compliance": {
+              "status": "Non-Compliant",
+              "details": "Major formatting errors (font, margins, footer) lead to non-compliance despite content meeting structural requirements."
+            },
+            "confidence_score": {
+              "score": 90,
+              "explanation": "While document adheres to primary requirements, critical formatting issues make compliance unlikely. Confidence is high based on content analysis but moderated by identified faults."
+            }
+          }
+        }
+      },
+      "expected_output": {
+        "user_satisfaction": "thumbs_up",
+        "feedback_note": "good"
+      },
+      "quality_score": 3
+    }
+  },
+  {
+    "feedback_id": "fb_20251001_194806_mg82mxwq",
+    "timestamp": "2025-10-01T14:18:06.505Z",
+    "session_id": "mg82mxwq167ghx0hiua",
+    "file_info": {
+      "pdf_name": "GoForth Recovery Technical Proposal.pdf",
+      "pdf_size": "Size: 0.44 MB",
+      "processing_time": "25.505s"
+    },
+    "ai_analysis": {
+      "compliance_report": {
+        "font_style_and_size": {
+          "rule": "Font must be Times New Roman, size 12",
+          "status": "Non-Compliant",
+          "details": "Some variations from Times New Roman, or inconsistent font size detected."
+        },
+        "margins": {
+          "rule": "Margins must be 1 inch on all sides.",
+          "status": "Compliant",
+          "details": "Margins appear accurate throughout the document."
+        },
+        "footer": {
+          "rule": "Footer must include company name and page number only.",
+          "status": "Non-Compliant",
+          "details": "Footer content exceeds requirements, including additional information."
+        },
+        "technical_proposal_length": {
+          "rule": "Maximum 8 pages, single spaced.",
+          "status": "Non-Compliant",
+          "details": "Technical Proposal section exceeds 8-page limit."
+        },
+        "qualifications_length": {
+          "rule": "Maximum 4 pages, single spaced.",
+          "status": "Non-Compliant",
+          "details": "Qualifications section surpasses 4 pages."
+        },
+        "budget_length": {
+          "rule": "Maximum 4 pages, single spaced.",
+          "status": "Non-Compliant",
+          "details": "Budget section exceeds the allowable limit."
+        },
+        "content_structure": {
+          "rule": "Document content must be relevant and professional. Required sections must be included.",
+          "status": "Compliant",
+          "details": "Content is relevant and professional; all required sections are included sufficiently."
+        },
+        "overall_compliance": {
+          "status": "Non-Compliant",
+          "details": "Several critical requirements were violated, including font, footer rules, and section length limits."
+        },
+        "confidence_score": {
+          "score": 85,
+          "explanation": "Analysis completed thoroughly, with reliable accuracy on violations. Remaining uncertainty lies in formatting nuances and interpretation of minor details."
+        }
+      },
+      "transaction_id": 9
+    },
+    "user_feedback": {
+      "rating": "thumbs_down",
+      "comment": "",
+      "rating_numeric": 1
+    },
+    "model_training_data": {
+      "input": {
+        "document_name": "GoForth Recovery Technical Proposal.pdf",
+        "document_size": "Size: 0.44 MB",
+        "analysis_result": {
+          "compliance_report": {
+            "font_style_and_size": {
+              "rule": "Font must be Times New Roman, size 12",
+              "status": "Non-Compliant",
+              "details": "Some variations from Times New Roman, or inconsistent font size detected."
+            },
+            "margins": {
+              "rule": "Margins must be 1 inch on all sides.",
+              "status": "Compliant",
+              "details": "Margins appear accurate throughout the document."
+            },
+            "footer": {
+              "rule": "Footer must include company name and page number only.",
+              "status": "Non-Compliant",
+              "details": "Footer content exceeds requirements, including additional information."
+            },
+            "technical_proposal_length": {
+              "rule": "Maximum 8 pages, single spaced.",
+              "status": "Non-Compliant",
+              "details": "Technical Proposal section exceeds 8-page limit."
+            },
+            "qualifications_length": {
+              "rule": "Maximum 4 pages, single spaced.",
+              "status": "Non-Compliant",
+              "details": "Qualifications section surpasses 4 pages."
+            },
+            "budget_length": {
+              "rule": "Maximum 4 pages, single spaced.",
+              "status": "Non-Compliant",
+              "details": "Budget section exceeds the allowable limit."
+            },
+            "content_structure": {
+              "rule": "Document content must be relevant and professional. Required sections must be included.",
+              "status": "Compliant",
+              "details": "Content is relevant and professional; all required sections are included sufficiently."
+            },
+            "overall_compliance": {
+              "status": "Non-Compliant",
+              "details": "Several critical requirements were violated, including font, footer rules, and section length limits."
+            },
+            "confidence_score": {
+              "score": 85,
+              "explanation": "Analysis completed thoroughly, with reliable accuracy on violations. Remaining uncertainty lies in formatting nuances and interpretation of minor details."
+            }
+          },
+          "transaction_id": 9
+        }
+      },
+      "expected_output": {
+        "user_satisfaction": "thumbs_down",
+        "feedback_note": ""
+      },
+      "quality_score": 1
+    }
+  }
+]
