@@ -14,6 +14,7 @@ import secrets
 import hashlib
 import sqlite3
 import shutil
+import asyncio
 from datetime import datetime, timedelta
 from openai import AzureOpenAI
 from dotenv import load_dotenv
@@ -763,7 +764,7 @@ async def check_compliance(request: ComplianceRequest, current_user: str = Depen
 
         # Wait for completion and extract JSON
         compliance_report = None
-        max_attempts = 60  # 5 minutes timeout (5 seconds per attempt)
+        max_attempts = 120  # 10 minutes timeout (5 seconds per attempt)
         attempt = 0
         
         while attempt < max_attempts:
@@ -795,13 +796,12 @@ async def check_compliance(request: ComplianceRequest, current_user: str = Depen
             elif run_status.status in ["failed", "cancelled", "expired"]:
                 raise HTTPException(status_code=500, detail=f"Analysis failed with status: {run_status.status}")
             
-            # Wait 5 seconds before next check
-            import time
-            time.sleep(5)
+            # Use async sleep to avoid blocking the worker
+            await asyncio.sleep(5)
             attempt += 1
         
         if attempt >= max_attempts:
-            raise HTTPException(status_code=500, detail="Analysis timed out after 5 minutes")
+            raise HTTPException(status_code=500, detail="Analysis timed out after 10 minutes")
         
         if compliance_report:
             # Save transaction to database
@@ -862,4 +862,11 @@ async def check_compliance(request: ComplianceRequest, current_user: str = Depen
         print(f"Request completed. Active requests: {active_requests}/{MAX_CONCURRENT_REQUESTS}")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # For development - runs with uvicorn directly
+    uvicorn.run(app, host="0.0.0.0", port=8000, timeout_keep_alive=600)
+
+# For production deployment with Gunicorn (recommended):
+# gunicorn app:app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 --timeout 600 --graceful-timeout 30 --keep-alive 5
+#
+# The --timeout 600 (10 minutes) is critical to prevent worker timeout errors during long AI processing
+# Without this, you'll see "WORKER TIMEOUT" errors after 30 seconds (Gunicorn's default)
